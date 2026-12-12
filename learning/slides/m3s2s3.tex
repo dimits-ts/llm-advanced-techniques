@@ -1,5 +1,7 @@
 \documentclass[24pt]{beamer}
 
+\setbeameroption{show notes on second screen=right}
+
 \usepackage[utf8]{inputenc} \usepackage{amsmath} \usepackage{amsfonts}
 \usepackage{amssymb} \usepackage{booktabs} \usepackage{algpseudocodex}
 \usepackage{xurl} \usepackage{multicol} \usepackage{dejavu}
@@ -40,22 +42,21 @@
 \end{frame}
 
 \part{Finetuning}
-\partslide
+\partslide\note{Module is about learning. How do LLMs learn -> Prompt: What is an untrained LLM?}
 
 
 \section{Naively Finetuning LLMs}
 \sectionslide
 
 \subsection{What is finetuning?}
-\subsectionslide
+\subsectionslide\note{Prompt: What is finetuning?}
 
 \begin{frame}{Why finetune LLMs?}
    \begin{block}{Prompting vs finetuning}
 	   \begin{itemize}
 			\item \textbf{Prompting:} Changes \alert{input behavior}. We guide
-			the model with instructions and examples. \item
-			\textbf{Fine-Tuning:} Changes \alert{model parameters}. We switch
-			the \alert{knowledge} of the model.
+			the model with instructions and examples.\note{AI system: x -> model ->y . Prompting only changes x, not model.}
+			\item \textbf{Fine-Tuning:} Changes \alert{model parameters}. We switch the \alert{knowledge} of the model.
 	   \end{itemize}
    \end{block}
     \begin{block}{Reminder}
@@ -71,6 +72,7 @@
    		\begin{itemize}
    			\item \textbf{Pre-training} provides the model with initial, \alert{general} knowledge by utilizing \alert{any} and all data sources. 
    			\item \textbf{Finetuning} shifts existing knowledge, to \alert{specific} domains using \alert{domain-specific} datasets.
+   			\note{Language switching through SFT: is it pre-training or finetuning? Further Pretraining which exists as an intermediary.}
    		\end{itemize}
    	\end{block}
 \end{frame}
@@ -80,7 +82,7 @@
         \begin{column}{0.5\textwidth}
             \begin{block}{Part-of-Speech (POS) Tagging}
                 The process of assigning grammatical categories to each word
-                in a sentence.
+                in a sentence. \note{How well would a off-the-shelf LLM do here? Pretty well, since it is a general task.}
             \end{block}
         \end{column}
         \begin{column}{0.5\textwidth}
@@ -191,7 +193,6 @@
     \end{center}
 \end{frame}
 
-%TODO: Should we discuss older or not popular methods?
 \begin{frame}{Parameter-Efficient Fine-Tuning (PEFT)}
 	\begin{definition}[PEFT]
 		\textbf{Parameter-Efficient Fine-Tuning}:  A set of techniques used to adapt large pre-trained LLMs to specific tasks by updating only a \alert{small subset of their parameters}, rather than retraining the entire model.
@@ -255,10 +256,9 @@
         \end{itemize}
     \end{block}
 
-      	\begin{exampleblock}{Example: Music}
+      	\begin{exampleblock}{Example: Burger}
        	\begin{itemize}
-       		\item Imagine a piano with 88 keys.
-       		\item Most songs don't require all 88 keys; they can be described by melody, rhythm etc.
+       		\item Instead of encoding each burgers image, weight etc., we can encode the list of ingredients.
        		\item Low-rank updates capture changing \alert{general patterns}.
        	\end{itemize}
    \end{exampleblock}
@@ -387,10 +387,7 @@
 					\item $B  \in \mathbb{R}^{d \times r} \rightarrow$ zeros.  \item $r \ll \min(d, k)$, hence $A, B$ are much smaller than $W$.
 				\end{itemize}
 			\end{block}
-			
-			\begin{exampleblock}{Example: Music}
-				$A$ could represent the genre of music, while $B$ the melody, rhythm etc.
-			\end{exampleblock}
+	
 		\end{column}
 	\end{columns}
 \end{frame}
@@ -481,33 +478,33 @@
 			\begin{center}
 				$\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r} (\mathbf{A} \mathbf{B})$
 			\end{center}
-			
-			\begin{columns}
-				\begin{column}{0.45\columnwidth}
-					\begin{exampleblock}{Yes}
-						\begin{itemize}
-							\item Lowers \alert{GPU memory} and execution
-							\alert{time}.
-							\begin{itemize}
-								\item More significant if $r$ is large.
-							\end{itemize}
-							\item Deployment may be easier.
-						\end{itemize}
-					\end{exampleblock}
-				\end{column}
-				
-				\begin{column}{0.45\columnwidth}
-					\begin{alertblock}{No}
-						\begin{itemize}
-							\item You can use the same model with \alert{many}
-							finetuned adapters which are
-							\alert{dynamically selected} depending on your
-							task.\note{Mention storage requirements}
-						\end{itemize}
-					\end{alertblock}
-				\end{column}
-			\end{columns}
 		\end{block}
+			
+		\begin{columns}
+			\begin{column}{0.45\columnwidth}
+				\begin{exampleblock}{Yes}
+					\begin{itemize}
+						\item Lowers \alert{GPU memory} and execution
+						\alert{time}.
+						\begin{itemize}
+							\item More significant if $r$ is large.
+						\end{itemize}
+						\item Deployment may be easier.
+					\end{itemize}
+				\end{exampleblock}
+			\end{column}
+			
+			\begin{column}{0.45\columnwidth}
+				\begin{alertblock}{No}
+					\begin{itemize}
+						\item You can use the same model with \alert{many}
+						finetuned adapters which are
+						\alert{dynamically selected} depending on your
+						task.\note{Mention storage requirements}
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+		\end{columns}
 	}
 \end{frame}
 
