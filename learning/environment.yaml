@@ -5,13 +5,15 @@ dependencies:
   - scipy
   - scikit-learn
   - datasets
-  - python
+  - python==3.12
   - ipywidgets
   - notebook
   - matplotlib
   - seaborn
   - pip
   - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - torch==2.8.*   # im running this on an older server
     - transformers
     - peft 
     - evaluate 
